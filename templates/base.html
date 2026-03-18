@@ -3,14 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>掲示板アプリ</title>
+    <title>{% block title %}貸切カンパ{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div class="container">
-        <h1>📝 掲示板アプリ</h1>
+    <header class="header">
+        <div class="header-inner">
+            <a href="{{ url_for('parent.index') }}" class="header-logo">🍽️ 貸切カンパ</a>
+            <nav class="header-nav">
+                {% if session.get('user_type') == 'parent' %}
+                    <a href="{{ url_for('parent.mypage') }}">マイページ</a>
+                    <a href="{{ url_for('auth.logout') }}">ログアウト</a>
+                {% elif session.get('user_type') == 'owner' %}
+                    <a href="{{ url_for('admin.index') }}">管理画面</a>
+                    <a href="{{ url_for('auth.logout') }}">ログアウト</a>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}">ログイン</a>
+                    <a href="{{ url_for('auth.register_parent') }}" class="btn-header">無料登録</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
         {% block content %}{% endblock %}
-    </div>
+    </main>
 </body>
 </html>
-

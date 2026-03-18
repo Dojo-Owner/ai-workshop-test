@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}保護者として登録 - 貸切カンパ{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-container">
+        <div class="form-card">
+            <h1 class="form-title">保護者として登録</h1>
+
+            <form method="POST">
+                <div class="form-group">
+                    <label class="form-label" for="email">
+                        メールアドレス <span class="required">*</span>
+                    </label>
+                    <input class="form-control" type="email" id="email" name="email"
+                           required placeholder="example@email.com"
+                           value="{{ request.form.get('email', '') }}">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">
+                        パスワード <span class="required">*</span>
+                    </label>
+                    <input class="form-control" type="password" id="password" name="password"
+                           required placeholder="8文字以上">
+                    <p class="form-hint">8文字以上、英字（a-z）と数字（0-9）を両方含めてください</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="name">
+                        お名前 <span class="required">*</span>
+                    </label>
+                    <input class="form-control" type="text" id="name" name="name"
+                           required placeholder="田中 さくら"
+                           value="{{ request.form.get('name', '') }}">
+                </div>
+
+                <div class="children-section">
+                    <p class="section-title">お子様の年齢帯（いる場合は選んでください）</p>
+                    {% for i in range(1, 5) %}
+                    <div class="child-row">
+                        <label>第{{ i }}子</label>
+                        <select name="age_range" class="form-control">
+                            <option value="">（なし）</option>
+                            <option value="0-2">0〜2歳</option>
+                            <option value="3-5">3〜5歳</option>
+                            <option value="6-8">6〜8歳</option>
+                            <option value="9-11">9〜11歳</option>
+                        </select>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-primary">登録する</button>
+            </form>
+        </div>
+
+        <div class="auth-footer">
+            すでにアカウントをお持ちの方は
+            <a href="{{ url_for('auth.login') }}">ログイン</a>
+        </div>
+        <div class="auth-footer" style="margin-top: 6px;">
+            飲食店として登録する方は
+            <a href="{{ url_for('auth.register_owner') }}">こちら</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

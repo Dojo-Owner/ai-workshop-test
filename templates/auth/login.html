@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}ログイン - 貸切カンパ{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-container">
+        <div class="form-card">
+            <h1 class="form-title">ログイン</h1>
+
+            <form method="POST">
+                <!-- ユーザータイプ切り替え -->
+                <div class="user-type-toggle">
+                    <input type="radio" name="user_type" id="type_parent" value="parent"
+                           {% if user_type == 'parent' %}checked{% endif %}>
+                    <label for="type_parent">👨‍👩‍👧 保護者</label>
+                    <input type="radio" name="user_type" id="type_owner" value="owner"
+                           {% if user_type == 'owner' %}checked{% endif %}>
+                    <label for="type_owner">🍽️ 飲食店</label>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">メールアドレス</label>
+                    <input class="form-control" type="email" id="email" name="email"
+                           required placeholder="example@email.com"
+                           value="{{ request.form.get('email', '') }}">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">パスワード</label>
+                    <input class="form-control" type="password" id="password" name="password"
+                           required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">ログイン</button>
+            </form>
+        </div>
+
+        <div class="auth-footer">
+            アカウントをお持ちでない方：
+            <a href="{{ url_for('auth.register_parent') }}">保護者登録</a>
+            ／
+            <a href="{{ url_for('auth.register_owner') }}">飲食店登録</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

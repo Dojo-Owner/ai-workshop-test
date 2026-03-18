@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}カンパ枠一覧 - 貸切カンパ{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title">カンパ枠一覧</h1>
+    <p class="page-subtitle">子連れ専用の貸切スペースが見つかります。</p>
+
+    <div class="card" style="text-align: center; padding: 48px 24px; color: #999;">
+        <div style="font-size: 48px; margin-bottom: 16px;">🔜</div>
+        <p>カンパ枠の検索・閲覧機能は <strong>Epic E1</strong> で実装予定です。</p>
+        <br>
+        {% if not session.get('user_id') %}
+        <a href="{{ url_for('auth.login') }}" class="btn btn-primary" style="width: auto; padding: 10px 24px;">
+            ログインして始める
+        </a>
+        {% else %}
+        <p style="color: #388E3C; font-weight: bold;">✅ ログイン済みです</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

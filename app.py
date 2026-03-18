@@ -1,65 +1,26 @@
-from flask import Flask, render_template, request, redirect, url_for
-import sqlite3
+import os
+from datetime import timedelta
+from flask import Flask
+from db import init_app as init_db_app
 
 app = Flask(__name__)
 
-def get_db():
-    db = sqlite3.connect("posts.db")
-    db.row_factory = sqlite3.Row  # カラム名でアクセスできるようにする
-    return db
+# 設定
+app.secret_key = os.environ.get('SECRET_KEY', 'dev-secret-key-change-in-production')
+app.config['DATABASE'] = 'kampa.db'
+app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(days=7)
 
-# 一覧表示（Read）
-@app.route("/")
-def index():
-    db = get_db()
-    posts = db.execute("SELECT * FROM posts ORDER BY created_at DESC").fetchall()
-    db.close()
-    return render_template("index.html", posts=posts)
+# DB管理を登録
+init_db_app(app)
 
-# 新規作成フォーム表示
-@app.route("/create")
-def create_form():
-    return render_template("create.html")
+# Blueprint を登録
+from blueprints.auth import auth_bp
+from blueprints.parent import parent_bp
+from blueprints.admin import admin_bp
 
-# 新規作成（Create）
-@app.route("/create", methods=["POST"])
-def create():
-    title = request.form["title"]
-    body = request.form["body"]
-    db = get_db()
-    db.execute("INSERT INTO posts (title, body) VALUES (?, ?)", (title, body))
-    db.commit()
-    db.close()
-    return redirect(url_for("index"))
+app.register_blueprint(auth_bp)
+app.register_blueprint(parent_bp)
+app.register_blueprint(admin_bp)
 
-# 編集フォーム表示
-@app.route("/edit/<int:id>")
-def edit_form(id):
-    db = get_db()
-    post = db.execute("SELECT * FROM posts WHERE id = ?", (id,)).fetchone()
-    db.close()
-    return render_template("edit.html", post=post)
-
-# 更新（Update）
-@app.route("/edit/<int:id>", methods=["POST"])
-def edit(id):
-    title = request.form["title"]
-    body = request.form["body"]
-    db = get_db()
-    db.execute("UPDATE posts SET title = ?, body = ? WHERE id = ?", (title, body, id))
-    db.commit()
-    db.close()
-    return redirect(url_for("index"))
-
-# 削除（Delete）
-@app.route("/delete/<int:id>")
-def delete(id):
-    db = get_db()
-    db.execute("DELETE FROM posts WHERE id = ?", (id,))
-    db.commit()
-    db.close()
-    return redirect(url_for("index"))
-
-if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=5000)
-
+if __name__ == '__main__':
+    app.run(debug=True, host='0.0.0.0', port=5000)

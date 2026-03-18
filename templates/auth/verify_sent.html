@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}確認メールを送信しました - 貸切カンパ{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-container">
+        <div class="form-card">
+            <div class="verify-sent-box">
+                <span class="verify-sent-icon">📧</span>
+                <h2>確認メールを送信しました</h2>
+                <p>
+                    ご登録のメールアドレスに確認メールを送信しました。<br>
+                    メール内のリンクをクリックして、アカウントを有効化してください。
+                </p>
+
+                {% if dev_verify_url %}
+                <div class="dev-link-box">
+                    <div class="dev-link-title">🛠️ 開発用：メールの代わりにこちらのリンクをクリックしてください</div>
+                    <a href="{{ dev_verify_url }}">アカウントを有効化する →</a>
+                </div>
+                {% endif %}
+
+                <p style="margin-top: 16px;">
+                    <a href="{{ url_for('auth.login') }}">ログインページへ戻る</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

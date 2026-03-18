@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}マイページ - 貸切カンパ{% endblock %}
+
+{% block content %}
+<div class="container-sm">
+    <h1 class="page-title">マイページ</h1>
+
+    <div class="card">
+        <h2 class="card-title">プロフィール</h2>
+        <dl>
+            <div class="profile-row">
+                <dt>お名前</dt>
+                <dd>{{ user['name'] }}</dd>
+            </div>
+            <div class="profile-row">
+                <dt>メールアドレス</dt>
+                <dd>{{ user['email'] }}</dd>
+            </div>
+            <div class="profile-row">
+                <dt>登録日</dt>
+                <dd>{{ user['created_at'][:10] }}</dd>
+            </div>
+        </dl>
+    </div>
+
+    {% if children %}
+    <div class="card">
+        <h2 class="card-title">お子様の情報</h2>
+        {% for child in children %}
+        <div class="profile-row">
+            <dt>第{{ loop.index }}子</dt>
+            <dd>{{ age_range_labels.get(child['age_range'], child['age_range']) }}</dd>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <a href="{{ url_for('parent.index') }}" class="btn btn-secondary">トップへ戻る</a>
+</div>
+{% endblock %}
